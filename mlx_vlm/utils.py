@@ -374,7 +374,7 @@ def get_model_path(
                     "*.json",
                     "*.jsonl",
                     "*.safetensors",
-                    "*.py",
+                    # jarvis-hardened: no "*.py" (remote code) in default download
                     "*.model",
                     "*.tiktoken",
                     "*.txt",
@@ -1127,7 +1127,8 @@ def load_image_processor(model_path: Union[str, Path], **kwargs) -> BaseImagePro
         )
 
     if not kwargs:
-        config = load_config(model_path, trust_remote_code=True)
+        # jarvis-hardened: never run remote code
+        config = load_config(model_path, trust_remote_code=False)
     else:
         config = load_config(model_path, **kwargs)
 

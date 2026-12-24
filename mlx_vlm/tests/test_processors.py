@@ -984,7 +984,8 @@ def test_auto_processor_routes_to_custom_loader(
         loader.assert_called_once_with(tmp_path, trust_remote_code=False)
         loader.reset_mock()
         assert AutoProcessor.from_pretrained(tmp_path) is sentinel
-        loader.assert_called_once_with(tmp_path, trust_remote_code=True)
+        # jarvis-hardened: the default is now False
+        loader.assert_called_once_with(tmp_path, trust_remote_code=False)
 
 
 def test_mistral_large4_processor_without_torch(tmp_path):

@@ -427,7 +427,8 @@ def convert(
     save_weights(mlx_path, target, donate_weights=True)
 
     # Copy Python and JSON files from the model path to the MLX path
-    for pattern in ["*.py", "*.json"]:
+    # jarvis-hardened: do not copy remote-code *.py from the source
+    for pattern in ["*.json"]:
         files = glob.glob(str(model_path / pattern))
         for file in files:
             # Skip the index file - save_weights() already generated the correct one

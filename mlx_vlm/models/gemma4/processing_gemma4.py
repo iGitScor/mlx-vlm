@@ -930,7 +930,8 @@ class Gemma4Processor(ProcessorMixin):
 
         from transformers import AutoTokenizer
 
-        trust_remote_code = kwargs.pop("trust_remote_code", True)
+        # jarvis-hardened: never run remote code by default
+        trust_remote_code = kwargs.pop("trust_remote_code", False)
         kwargs.pop("use_fast", None)
 
         model_path = Path(pretrained_model_name_or_path)

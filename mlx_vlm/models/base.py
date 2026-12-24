@@ -850,7 +850,8 @@ def install_auto_processor_patch(target_model_types, processor_cls):
 
                 model_type = get_model_type(cfg)
             if model_type in target_model_types:
-                kwargs.setdefault("trust_remote_code", True)
+                # jarvis-hardened: never run remote code by default
+                kwargs.setdefault("trust_remote_code", False)
                 return processor_cls.from_pretrained(
                     pretrained_model_name_or_path, **kwargs
                 )
